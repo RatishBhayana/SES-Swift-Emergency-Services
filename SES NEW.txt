@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SES: Swift Emergency Services - Your Lifeline in Every Emergency</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Calm Harmony (Slate, Blue, Green, Red accents) -->
+    <!-- Application Structure Plan: A single-page narrative flow SPA. Sections: Hero, Problem, an interactive phone mock-up for Solution/Features, a data-driven Impact section with a Chart.js visualization, and a Future Roadmap timeline. This structure tells a compelling story, moving from problem to an engaging, hands-on demonstration, and finally to impact and future vision, which is more effective for a hackathon pitch than a static slide-by-slide format. -->
+    <!-- Visualization & Content Choices: 1. Problem: Text -> Goal: Inform -> Method: Styled text with icons -> Justification: Clear and urgent. 2. Core Features: App Flow -> Goal: Demonstrate -> Method: Interactive HTML/CSS phone mock-up with JS-driven screen changes and a Canvas animation for the ambulance -> Justification: Highly engaging, shows the UX. 3. Impact: Response Time Data -> Goal: Compare -> Method: Bar chart (Chart.js) -> Interaction: Animate on scroll, hover tooltips -> Justification: Quantifies the app's value clearly. 4. Future Scope: List of features -> Goal: Organize -> Method: Interactive HTML/CSS timeline -> Interaction: Click to reveal details -> Justification: Shows a clear vision for growth. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .active-nav { color: #2563eb; border-bottom-color: #2563eb; }
+        .inactive-nav { border-bottom-color: transparent; }
+        .phone-screen {
+            background-color: #e2e8f0;
+            background-size: cover;
+            background-position: center;
+        }
+        .ambulance-map-bg {
+            background-image: url('https://placehold.co/300x600/E5E7EB/4B5563?text=Ambulance+Route+Map');
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <header class="bg-white/80 backdrop-blur-lg sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#" class="text-xl font-bold text-blue-600">
+                SES: Swift Emergency Services
+            </a>
+            <div class="hidden md:flex space-x-6">
+                <a href="#problem" class="font-medium text-slate-600 hover:text-blue-600 transition duration-300 pb-1 border-b-2 inactive-nav">The Problem</a>
+                <a href="#solution" class="font-medium text-slate-600 hover:text-blue-600 transition duration-300 pb-1 border-b-2 inactive-nav">Solution</a>
+                <a href="#impact" class="font-medium text-slate-600 hover:text-blue-600 transition duration-300 pb-1 border-b-2 inactive-nav">Impact</a>
+                <a href="#roadmap" class="font-medium text-slate-600 hover:text-blue-600 transition duration-300 pb-1 border-b-2 inactive-nav">Roadmap</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero" class="bg-white py-20 md:py-32">
+            <div class="container mx-auto px-4 text-center">
+                <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-slate-900">Your Lifeline in Every Emergency</h1>
+                <p class="mt-4 text-lg md:text-xl text-slate-600 max-w-3xl mx-auto">The app that makes every second count. Instant access to emergency services, real-time tracking, and life-saving information right at your fingertips.</p>
+                <a href="#solution" class="mt-8 inline-block bg-blue-600 text-white font-semibold px-8 py-3 rounded-lg shadow-md hover:bg-blue-700 transition duration-300">See How It Works</a>
+            </div>
+        </section>
+
+        <section id="problem" class="py-20 md:py-24">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold">When Every Second Counts</h2>
+                    <p class="mt-3 text-slate-600 max-w-2xl mx-auto">In an emergency, confusion and delays can have critical consequences. We identified key challenges that SES: Swift Emergency Services solves.</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                        <div class="text-4xl mb-4 text-red-500">⏳</div>
+                        <h3 class="text-xl font-semibold mb-2">Delayed Response</h3>
+                        <p class="text-slate-600">Valuable time is lost searching for correct helpline numbers and the nearest available services, especially in unfamiliar areas.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                         <div class="text-4xl mb-4 text-red-500">🤯</div>
+                        <h3 class="text-xl font-semibold mb-2">Panic & Disorientation</h3>
+                        <p class="text-slate-600">During a crisis, panic can make it difficult to recall vital information or clearly communicate location and needs.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                         <div class="text-4xl mb-4 text-red-500"> fragmented </div>
+                        <h3 class="text-xl font-semibold mb-2">Fragmented Information</h3>
+                        <p class="text-slate-600">There's no single, reliable platform for all emergency needs. Information is scattered across different apps and websites.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="solution" class="py-20 md:py-24 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold">
+                        Our Solution: An Interactive Demo
+                    </h2>
+                    <p class="mt-3 text-slate-600 max-w-2xl mx-auto">SES: Swift Emergency Services is an intuitive, all-in-one app for instant help. Click the icons on the phone screen below to see how it works.</p>
+                </div>
+                <div class="flex justify-center">
+                    <div class="w-[320px] h-[640px] bg-slate-800 rounded-[40px] p-4 shadow-2xl">
+                        <div id="phone-screen" class="w-full h-full bg-slate-200 rounded-[30px] overflow-hidden relative phone-screen">
+                            <div id="screen-content" class="w-full h-full p-4 flex flex-col justify-between">
+                                <!-- JS will populate this -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="impact" class="py-20 md:py-24">
+            <div class="container mx-auto px-4">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 class="text-3xl md:text-4xl font-bold">Quantifiable Impact</h2>
+                        <p class="mt-4 text-slate-600">By centralizing information and enabling real-time tracking, SES: Swift Emergency Services drastically reduces emergency response times. This chart illustrates the potential time saved in critical situations, based on simulated data for a location like Dahmi Kalan, Rajasthan.</p>
+                        <div class="mt-6 space-y-4">
+                            <div class="flex items-center">
+                                <span class="text-2xl mr-3">✅</span>
+                                <div>
+                                    <h4 class="font-semibold">Saves Crucial Minutes</h4>
+                                    <p class="text-slate-500">Faster connections to dispatch and services.</p>
+                                </div>
+                            </div>
+                             <div class="flex items-center">
+                                <span class="text-2xl mr-3">🤝</span>
+                                <div>
+                                    <h4 class="font-semibold">Empowers Individuals</h4>
+                                    <p class="text-slate-500">Provides clarity and control during a crisis.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <div class="chart-container h-80 max-h-[400px] w-full max-w-lg mx-auto">
+                            <canvas id="impactChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="roadmap" class="py-20 md:py-24 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold">Future Roadmap</h2>
+                    <p class="mt-3 text-slate-600 max-w-2xl mx-auto">Our vision extends beyond the hackathon. We plan to continuously enhance SES: Swift Emergency Services to build a comprehensive safety network.</p>
+                </div>
+                <div class="relative">
+                    <div class="absolute left-1/2 h-full w-0.5 bg-slate-300 hidden md:block"></div>
+                    <div class="space-y-16">
+                        <div class="roadmap-item flex md:justify-start md:w-1/2">
+                            <div class="bg-blue-600 w-8 h-8 rounded-full flex items-center justify-center text-white font-bold z-10 mr-4 flex-shrink-0">1</div>
+                            <div class="bg-slate-100 p-4 rounded-lg shadow-sm">
+                                <h3 class="font-semibold">Integration with Local Authorities</h3>
+                                <p class="text-sm text-slate-600 mt-1">Establish direct data pipelines with emergency dispatch centers for seamless communication and location sharing.</p>
+                            </div>
+                        </div>
+                         <div class="roadmap-item flex md:justify-end md:w-1/2 md:ml-auto">
+                             <div class="bg-slate-100 p-4 rounded-lg shadow-sm order-2 md:order-1">
+                                <h3 class="font-semibold">In-App First Aid Guides</h3>
+                                <p class="text-sm text-slate-600 mt-1">Provide simple, visual guides for common emergencies to empower bystanders before help arrives.</p>
+                            </div>
+                            <div class="bg-blue-600 w-8 h-8 rounded-full flex items-center justify-center text-white font-bold z-10 ml-4 order-1 md:order-2 flex-shrink-0">2</div>
+                        </div>
+                         <div class="roadmap-item flex md:justify-start md:w-1/2">
+                            <div class="bg-blue-600 w-8 h-8 rounded-full flex items-center justify-center text-white font-bold z-10 mr-4 flex-shrink-0">3</div>
+                            <div class="bg-slate-100 p-4 rounded-lg shadow-sm">
+                                <h3 class="font-semibold">Community Volunteer Network</h3>
+                                <p class="text-sm text-slate-600 mt-1">An opt-in system for certified first-responders in the community to be alerted to nearby incidents.</p>
+                            </div>
+                        </div>
+                        <div class="roadmap-item flex md:justify-end md:w-1/2 md:ml-auto">
+                             <div class="bg-slate-100 p-4 rounded-lg shadow-sm order-2 md:order-1">
+                                <h3 class="font-semibold">Multi-Language Support</h3>
+                                <p class="text-sm text-slate-600 mt-1">Expand accessibility to serve diverse communities and tourists.</p>
+                            </div>
+                            <div class="bg-blue-600 w-8 h-8 rounded-full flex items-center justify-center text-white font-bold z-10 ml-4 order-1 md:order-2 flex-shrink-0">4</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-800 text-white py-12">
+        <div class="container mx-auto px-4 text-center">
+            <h3 class="text-2xl font-bold">
+                SES: Swift Emergency Services
+            </h3>
+            <p class="mt-2 text-slate-300">Join us in building a safer future, one response at a time.</p>
+            <p class="mt-6 text-sm text-slate-400">Team 404 FOUND</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const screenContent = document.getElementById('screen-content');
+            const phoneScreenDiv = document.getElementById('phone-screen');
+            let ambulanceAnimation;
+
+            const homeScreenHTML = `
+                <div class="text-center">
+                    <h2 class="font-bold text-xl text-slate-700">SES: Swift Emergency Services</h2>
+                    <p class="text-sm text-slate-500">Your Location: Dahmi Kalan</p>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <button data-screen="ambulance" class="screen-btn bg-red-500/80 text-white p-4 rounded-2xl shadow-lg backdrop-blur-sm">🚑<span class="block text-sm font-semibold">Ambulance</span></button>
+                    <button data-screen="police" class="screen-btn bg-blue-500/80 text-white p-4 rounded-2xl shadow-lg backdrop-blur-sm">🚓<span class="block text-sm font-semibold">Police</span></button>
+                    <button data-screen="fire" class="screen-btn bg-orange-500/80 text-white p-4 rounded-2xl shadow-lg backdrop-blur-sm">🚒<span class="block text-sm font-semibold">Fire Station</span></button>
+                    <button data-screen="medical" class="screen-btn bg-green-500/80 text-white p-4 rounded-2xl shadow-lg backdrop-blur-sm">🏥<span class="block text-sm font-semibold">Medical Store</span></button>
+                </div>
+                <div class="text-center"><p class="text-xs text-slate-400">Tap an icon for help</p></div>
+            `;
+
+            const ambulanceScreenHTML = (ambulances) => `
+                <div class="w-full h-full relative">
+                    <div id="ambulance-icon" class="absolute text-3xl" style="top: 80%; left: 20%;">🚑</div>
+                    <div class="absolute top-2 left-2 right-2 bg-white/80 p-2 rounded-lg text-center backdrop-blur-sm">
+                        <p class="text-xs font-bold">Ambulance En Route</p>
+                        <p class="text-xs text-slate-600">ETA: 4 Mins</p>
+                    </div>
+                     <div class="absolute bottom-0 w-full p-4">
+                        <div class="bg-white/90 rounded-t-2xl backdrop-blur-sm p-4 shadow-xl">
+                            <div class="text-center font-bold mb-2">Nearby Ambulances</div>
+                            <div class="space-y-2 max-h-40 overflow-y-auto">
+                                ${ambulances.items.map(item => `
+                                    <div class="flex items-center justify-between text-sm">
+                                        <span class="font-medium">${item.name}</span>
+                                        <div class="flex items-center space-x-2">
+                                            <span class="text-xs text-slate-500">${item.dist} | ETA: ${item.eta}</span>
+                                            <a href="tel:${item.phone}" class="bg-blue-200 text-blue-800 px-2 py-1 rounded-full text-xs font-semibold">📞 Call</a>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                     <button class="home-btn absolute bottom-4 left-1/2 -translate-x-1/2 bg-slate-700 text-white px-4 py-1 rounded-full text-sm">Home</button>
+                </div>
+            `;
+            
+            const listScreenHTML = (title, icon, items) => `
+                <div class="w-full h-full flex flex-col bg-white rounded-[28px]">
+                    <div class="p-4 border-b">
+                        <h3 class="font-bold text-center">${icon} ${title}</h3>
+                    </div>
+                    <div class="flex-grow overflow-y-auto p-2 space-y-2">
+                        ${items.map(item => `
+                            <div class="bg-slate-100 p-3 rounded-lg">
+                                <p class="font-semibold text-sm">${item.name}</p>
+                                <div class="flex justify-between items-center text-xs text-slate-500 mt-1">
+                                    <span>${item.dist}</span>
+                                    <div class="flex space-x-2">
+                                        <a href="tel:${item.phone}" class="bg-blue-200 text-blue-800 px-3 py-1 rounded-full font-semibold">📞 Call</a>
+                                        <a href="#" class="bg-blue-200 text-blue-800 px-3 py-1 rounded-full font-semibold">🗺️ Navigate</a>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="p-2 text-center border-t">
+                        <button class="home-btn bg-slate-200 text-slate-700 px-8 py-2 rounded-full text-sm">Home</button>
+                    </div>
+                </div>
+            `;
+
+            const data = {
+                ambulances: { title: "Nearby Ambulances", icon: "🚑", items: [
+                    { name: "City Hospital Unit 1", dist: "2.5 km", eta: "5 mins", phone: "108" },
+                    { name: "Emergency Services Base", dist: "4.1 km", eta: "8 mins", phone: "108" },
+                    { name: "Rural Response Team", dist: "7.8 km", eta: "15 mins", phone: "108" },
+                ]},
+                police: { title: "Nearby Police Stations", icon: "🚓", items: [
+                    { name: "City Police Dept.", dist: "1.2 km", phone: "100" },
+                    { name: "District HQ", dist: "3.5 km", phone: "100" },
+                ]},
+                fire: { title: "Nearby Fire Stations", icon: "🚒", items: [
+                     { name: "Central Fire Station", dist: "2.1 km", phone: "101" },
+                     { name: "Industrial Area Unit", dist: "4.8 km", phone: "101" },
+                ]},
+                medical: { title: "Nearby Medical Stores", icon: "🏥", items: [
+                     { name: "Jeevan Pharmacy", dist: "0.4 km", phone: "555-1234" },
+                     { name: "Wellness Medicos", dist: "0.9 km", phone: "555-5678" },
+                     { name: "24/7 Health Store", dist: "1.5 km", phone: "555-9012" },
+                ]}
+            }
+
+            function renderScreen(screenName) {
+                cancelAnimationFrame(ambulanceAnimation);
+                
+                phoneScreenDiv.classList.remove('ambulance-map-bg');
+
+                if (screenName === 'home') {
+                    screenContent.innerHTML = homeScreenHTML;
+                } else if (screenName === 'ambulance') {
+                    phoneScreenDiv.classList.add('ambulance-map-bg');
+                    screenContent.innerHTML = ambulanceScreenHTML(data.ambulances);
+                    animateAmbulance();
+                } else {
+                    screenContent.innerHTML = listScreenHTML(data[screenName].title, data[screenName].icon, data[screenName].items);
+                }
+                addEventListeners();
+            }
+
+            function addEventListeners() {
+                document.querySelectorAll('.screen-btn').forEach(btn => {
+                    btn.onclick = () => renderScreen(btn.dataset.screen);
+                });
+                document.querySelectorAll('.home-btn').forEach(btn => {
+                    btn.onclick = () => renderScreen('home');
+                });
+            }
+            
+            function animateAmbulance() {
+                const ambulance = document.getElementById('ambulance-icon');
+                if(!ambulance) return;
+                let start = null;
+                const duration = 5000;
+                
+                const path = {
+                    startX: 20, startY: 80,
+                    endX: 60, endY: 10
+                };
+
+                function step(timestamp) {
+                    if (!start) start = timestamp;
+                    const progress = Math.min((timestamp - start) / duration, 1);
+                    
+                    const x = path.startX + (path.endX - path.startX) * progress;
+                    const y = path.startY + (path.endY - path.startY) * progress;
+                    
+                    ambulance.style.left = `${x}%`;
+                    ambulance.style.top = `${y}%`;
+                    
+                    if (progress < 1) {
+                        ambulanceAnimation = requestAnimationFrame(step);
+                    }
+                }
+                ambulanceAnimation = requestAnimationFrame(step);
+            }
+
+            renderScreen('home');
+
+            const impactChartCanvas = document.getElementById('impactChart');
+            let impactChart = null;
+
+            const chartObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !impactChart) {
+                        const ctx = impactChartCanvas.getContext('2d');
+                        impactChart = new Chart(ctx, {
+                            type: 'bar',
+                            data: {
+                                labels: ['Medical Emergency', 'Fire Incident', 'Police Assistance'],
+                                datasets: [{
+                                    label: 'Avg Response Time (Without App)',
+                                    data: [18, 22, 15],
+                                    backgroundColor: 'rgba(203, 213, 225, 0.6)',
+                                    borderColor: 'rgb(100, 116, 139)',
+                                    borderWidth: 1
+                                }, {
+                                    label: 'Avg Response Time (With App)',
+                                    data: [7, 10, 6],
+                                    backgroundColor: 'rgba(59, 130, 246, 0.6)',
+                                    borderColor: 'rgb(37, 99, 235)',
+                                    borderWidth: 1
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                scales: {
+                                    y: {
+                                        beginAtZero: true,
+                                        title: { display: true, text: 'Time in Minutes' }
+                                    }
+                                },
+                                plugins: {
+                                    title: { display: true, text: 'Emergency Response Time Comparison' },
+                                    tooltip: { callbacks: { label: (context) => `${context.dataset.label}: ${context.raw} mins` } }
+                                }
+                            }
+                        });
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            if(impactChartCanvas) {
+                chartObserver.observe(impactChartCanvas);
+            }
+
+            const navLinks = document.querySelectorAll('nav a[href^="#"]');
+            const sections = document.querySelectorAll('main section');
+
+            const sectionObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active-nav');
+                            link.classList.add('inactive-nav');
+                            if (link.getAttribute('href').substring(1) === entry.target.id) {
+                                link.classList.add('active-nav');
+                                link.classList.remove('inactive-nav');
+                            }
+                        });
+                    }
+                });
+            }, { rootMargin: '-20% 0px -80% 0px'});
+
+            sections.forEach(section => {
+                sectionObserver.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
